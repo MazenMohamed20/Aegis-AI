@@ -68,5 +68,6 @@ The suite covers the API endpoints, the anomaly detector, the model service and 
 - `/monitoring-data` accepts a reading and echoes it. Nothing is stored yet, and the `db` package is empty.
 - One reading per request, no batch endpoint.
 - Docker is listed as planned in the project plan but is not in the repo.
+- `requirements.txt` pins `scikit-learn` to 1.7.2 because `models/isolation_forest.joblib` is a pickle from an older version and newer releases refuse to load it. Retraining with `train_anomaly_detector` and saving with `save_model` would remove the pin.
 - No accuracy figures are quoted here because the repo does not record the output of a training run.
 

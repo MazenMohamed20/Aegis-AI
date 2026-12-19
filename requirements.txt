@@ -1,8 +1,11 @@
-# Runtime dependencies. No versions are pinned: the app was not tested
-# against a fixed set of versions.
+# Runtime dependencies.
 fastapi
 uvicorn
-scikit-learn
 pandas
 numpy
 joblib
+# Pinned: models/isolation_forest.joblib is a pickle from an older
+# scikit-learn, and newer versions refuse to unpickle it (TypeError inside
+# sklearn/tree/_tree.pyx). Retraining with train_anomaly_detector and saving
+# with save_model would let this pin go.
+scikit-learn==1.7.2
