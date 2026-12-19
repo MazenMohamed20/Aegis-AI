@@ -1,0 +1,8 @@
+# Runtime dependencies. No versions are pinned: the app was not tested
+# against a fixed set of versions.
+fastapi
+uvicorn
+scikit-learn
+pandas
+numpy
+joblib

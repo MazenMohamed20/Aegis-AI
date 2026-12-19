@@ -39,7 +39,7 @@ The model is loaded once when the app starts, through the FastAPI lifespan, and 
 ## Run it
 
 ```bash
-pip install fastapi uvicorn scikit-learn pandas numpy joblib pytest
+pip install -r requirements.txt
 uvicorn src.aegis_ai.api.app:app --reload
 ```
 
@@ -51,7 +51,14 @@ curl -X POST http://127.0.0.1:8000/predict \
   -d '{"cpu_usage": 95, "memory_usage": 95, "latency_ms": 600, "error_rate": 15}'
 ```
 
-Run the tests with `pytest`.
+## Tests
+
+```bash
+pip install pytest httpx
+pytest
+```
+
+The suite covers the API endpoints, the anomaly detector, the model service and the data generator. It needs the runtime packages plus `pytest` and `httpx`, which the FastAPI test client imports. `.github/workflows/tests.yml` runs it on every push to `main` and on every pull request.
 
 `src/aegis_ai/main.py` is a placeholder that prints two lines. The API is the entry point.
 
@@ -62,3 +69,4 @@ Run the tests with `pytest`.
 - One reading per request, no batch endpoint.
 - Docker is listed as planned in the project plan but is not in the repo.
 - No accuracy figures are quoted here because the repo does not record the output of a training run.
+
